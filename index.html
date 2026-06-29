@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KANZ | Premium Atelier</title>
+    <style>
+        /* --- PREMIUM THEME VARIABLES --- */
+        :root {
+            --color-primary: #111111;    /* Deep Luxury Black */
+            --color-accent: #D4AF37;     /* Champagne Gold */
+            --color-bg: #FAFAFA;         /* Soft Ivory */
+            --color-card-bg: #F4F4F4;    /* Light Gray for Image Placeholders */
+            --color-text-muted: #666666;
+            --font-display: 'Didot', 'Bodoni MT', 'Cinzel', serif;
+            --font-sans: 'Helvetica Neue', 'Arial', sans-serif;
+            --transition-smooth: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--color-bg);
+            color: var(--color-primary);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- NAVIGATION BAR --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(250, 250, 250, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 28px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--color-primary);
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--color-primary);
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--color-accent);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--color-primary);
+            position: relative;
+        }
+
+        .cart-badge {
+            background-color: var(--color-accent);
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 50%;
+            position: absolute;
+            top: -10px;
+            right: -15px;
+        }
+
+        /* --- HERO HERO SECTION --- */
+        .hero {
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+            background: linear-gradient(180deg, #F0EFEA 0%, var(--color-bg) 100%);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero-subtitle {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            color: var(--color-text-muted);
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: 56px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            line-height: 1.2;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        .btn-premium {
+            background: var(--color-primary);
+            color: white;
+            border: 1px solid var(--color-primary);
+            padding: 15px 40px;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-premium:hover {
+            background: transparent;
+            color: var(--color-primary);
+        }
+
+        /* --- SHOP APP / FILTERING --- */
+        .shop-section {
+            max-width: 1400px;
+            margin: 60px auto;
+            padding: 0 40px;
+        }
+
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 50px;
+            border-bottom: 1px solid #EAEAEA;
+            padding-bottom: 20px;
+        }
+
+        .filter-btn {
+            background: none;
+            border: none;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            color: var(--color-text-muted);
+            transition: var(--transition-smooth);
+            padding: 5px 10px;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            color: var(--color-primary);
+            font-weight: bold;
+        }
+
+        /* --- PRODUCT GRID --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .product-card {
+            opacity: 1;
+            transition: var(--transition-smooth);
+        }
+
+        .product-visual {
+            height: 400px;
+            background-color: var(--color-card-bg);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        /* Subtle Luxury Pattern replacement for missing image */
+        .product-visual::before {
+            content: 'KANZ ATELIER';
+            font-family: var(--font-display);
+            font-size: 14px;
+            letter-spacing: 4px;
+            color: rgba(0, 0, 0, 0.05);
+        }
+
+        .product-actions {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            transition: var(--transition-smooth);
+        }
+
+        .product-card:hover .product-actions {
+            bottom: 0;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 15px;
+            background: rgba(17, 17, 17, 0.9);
+            color: white;
+            border: none;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .action-btn:hover {
+            background: var(--color-accent);
+        }
+
+        .action-btn.secondary {
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--color-primary);
+        }
+
+        .action-btn.secondary:hover {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        .product-info {
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        .product-title {
+            font-family: var(--font-display);
+            font-size: 18px;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .product-price {
+            font-size: 14px;
+            color: var(--color-text-muted);
+            letter-spacing: 1px;
+        }
+
+        /* --- SLIDE-OUT CART PANEL --- */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 450px;
+            height: 100%;
+            background: white;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.05);
+            z-index: 200;
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            padding: 40px;
+        }
+
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #EAEAEA;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .cart-header h2 {
+            font-family: var(--font-display);
+            text-transform: uppercase;
+            font-size: 22px;
+            letter-spacing: 2px;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #F5F5F5;
+        }
+
+        .cart-item-details h4 {
+            font-family: var(--font-display);
+            text-transform: uppercase;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-details p {
+            font-size: 12px;
+            color: var(--color-text-muted);
+        }
+
+        .remove-item {
+            background: none;
+            border: none;
+            color: #C0392B;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .cart-footer {
+            border-top: 1px solid #EAEAEA;
+            padding-top: 20px;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        /* --- QUICK VIEW MODAL --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            z-index: 300;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            background: white;
+            width: 800px;
+            max-width: 90%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            position: relative;
+            animation: fadeInUp 0.4s ease;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .modal-visual {
+            background-color: var(--color-card-bg);
+            height: 100%;
+            min-height: 400px;
+        }
+
+        .modal-details {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .modal-details h2 {
+            font-family: var(--font-display);
+            text-transform: uppercase;
+            font-size: 28px;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .modal-price {
+            font-size: 18px;
+            color: var(--color-accent);
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .modal-desc {
+            font-size: 14px;
+            color: var(--color-text-muted);
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- RESPONSIVE LAYOUT --- */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .modal-content { grid-template-columns: 1fr; }
+            .modal-visual { display: none; }
+            .cart-sidebar { width: 100%; right: -100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">KANZ</a>
+            <ul class="nav-links">
+                <li><a href="#" class="filter-tab active" onclick="filterCategory('all', event)">All Collection</a></li>
+                <li><a href="#" class="filter-tab" onclick="filterCategory('pret', event)">Pret-a-Porter</a></li>
+                <li><a href="#" class="filter-tab" onclick="filterCategory('luxury', event)">Luxury Festive</a></li>
+                <li><a href="#" class="filter-tab" onclick="filterCategory('couture', event)">Atelier Couture</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="icon-btn" onclick="toggleCart()">Cart <span id="cart-count" class="cart-badge">0</span></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO PROFILE SECTON -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-subtitle">Welcome to Kanz Atelier</p>
+            <h1 class="hero-title">Timeless silhouettes tailored for modern luxury</h1>
+            <button class="btn-premium" onclick="document.getElementById('shop-floor').scrollIntoView({behavior: 'smooth'})">Explore Collection</button>
+        </div>
+    </section>
+
+    <!-- SHOP ARCHITECTURE -->
+    <main class="shop-section" id="shop-floor">
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterCategory('all', event)">View All</button>
+            <button class="filter-btn" onclick="filterCategory('pret', event)">Pret</button>
+            <button class="filter-btn" onclick="filterCategory('luxury', event)">Luxury Festive</button>
+            <button class="filter-btn" onclick="filterCategory('couture', event)">Atelier Couture</button>
+        </div>
+
+        <div class="product-grid" id="product-container">
+            <!-- Dynamic Injection via JavaScript -->
+        </div>
+    </main>
+
+    <!-- SIDEBAR BAG CONTAINER -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2>Your Shopping Bag</h2>
+            <button class="icon-btn" onclick="toggleCart()">Close ×</button>
+        </div>
+        <div class="cart-items" id="cart-items-container">
+            <!-- Cart Items dynamic -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Subtotal</span>
+                <span id="cart-total-price">$0.00</span>
+            </div>
+            <button class="btn-premium" style="width: 100%;" onclick="alert('Proceeding to Premium Secure Checkout Architecture.')">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- QUICK INTERVIEW MODAL -->
+    <div class="modal-overlay" id="quickview-modal" onclick="closeQuickView(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeQuickView(null)">×</button>
+            <div class="modal-visual"></div>
+            <div class="modal-details">
+                <h2 id="modal-title">Product Name</h2>
+                <div class="modal-price" id="modal-price">$0.00</div>
+                <p class="modal-desc" id="modal-desc">Description text</p>
+                <button class="btn-premium" id="modal-add-btn">Add To Shopping Bag</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FUNCTIONAL ARCHITECTURE ENGINE -->
+    <script>
+        // Premium Product Inventory Matrix
+        const products = [
+    {
+        id: 1,
+        name: "Ivory Embroidered Abaya",
+        price: 290.00,
+        category: "pret",
+        desc: "A graceful premium Nidha abaya featuring delicate floral embroidery, flowing sleeves, and a timeless modest silhouette for everyday elegance."
+    },
+    {
+        id: 2,
+        name: "Emerald Luxury Kaftan",
+        price: 540.00,
+        category: "luxury",
+        desc: "Crafted from luxurious satin with intricate hand embellishments and elegant draping, perfect for Eid celebrations and special occasions."
+    },
+    {
+        id: 3,
+        name: "Royal Pearl Bridal Abaya",
+        price: 1200.00,
+        category: "couture",
+        desc: "A couture bridal abaya adorned with handcrafted pearl embroidery, premium chiffon layers, and exquisite crystal detailing."
+    },
+    {
+        id: 4,
+        name: "Sage Linen Modest Set",
+        price: 340.00,
+        category: "pret",
+        desc: "A breathable linen two-piece modest outfit featuring a relaxed-fit tunic and wide-leg trousers for effortless everyday wear."
+    },
+    {
+        id: 5,
+        name: "Midnight Black Open Abaya",
+        price: 750.00,
+        category: "luxury",
+        desc: "An elegant open-front abaya with luxurious satin trim, subtle crystal embellishments, and a flowing silhouette for formal occasions."
+    },
+    {
+        id: 6,
+        name: "Rose Blush Eid Kaftan",
+        price: 1450.00,
+        category: "couture",
+        desc: "A handcrafted couture kaftan featuring premium chiffon, delicate beadwork, and intricate embroidery designed for Eid and wedding celebrations."
+    }
+];
+        let cart = [];
+
+        // Initialize and Render Products
+        function renderProducts(items) {
+            const container = document.getElementById('product-container');
+            container.innerHTML = '';
+            
+            items.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="product-visual">
+                        <div class="product-actions">
+                            <button class="action-btn" onclick="addToCart(${product.id})">Add To Bag</button>
+                            <button class="action-btn secondary" onclick="openQuickView(${product.id})">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">${product.name}</h3>
+                        <div class="product-price">$${product.price.toFixed(2)}</div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Live Dynamic Filtering Engine
+        function filterCategory(cat, event) {
+            event.preventDefault();
+            
+            // Sync all active presentation classes across tabs and buttons
+            document.querySelectorAll('.filter-btn, .filter-tab').forEach(btn => btn.classList.remove('active'));
+            
+            // Find similar elements and mark them active
+            const targets = document.querySelectorAll(`[onclick="filterCategory('${cat}', event)"]`);
+            targets.forEach(t => t.classList.add('active'));
+
+            if(cat === 'all') {
+                renderProducts(products);
+            } else {
+                const filtered = products.filter(p => p.category === cat);
+                renderProducts(filtered);
+            }
+        }
+
+        // Cart Actions state changes
+        function toggleCart() {
+            document.getElementById('cart-sidebar').classList.toggle('open');
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            const existingItem = cart.find(item => item.id === id);
+
+            if(existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCartUI();
+        }
+
+        function removeCartItem(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const countBadge = document.getElementById('cart-count');
+            const itemsContainer = document.getElementById('cart-items-container');
+            const totalDisplay = document.getElementById('cart-total-price');
+            
+            let totalQty = 0;
+            let totalPrice = 0;
+            itemsContainer.innerHTML = '';
+
+            cart.forEach(item => {
+                totalQty += item.qty;
+                totalPrice += (item.price * item.qty);
+
+                const itemRow = document.createElement('div');
+                itemRow.className = 'cart-item';
+                itemRow.innerHTML = `
+                    <div class="cart-item-details">
+                        <h4>${item.name}</h4>
+                        <p>$${item.price.toFixed(2)} × ${item.qty}</p>
+                    </div>
+                    <button class="remove-item" onclick="removeCartItem(${item.id})">Remove</button>
+                `;
+                itemsContainer.appendChild(itemRow);
+            });
+
+            countBadge.innerText = totalQty;
+            totalDisplay.innerText = `$${totalPrice.toFixed(2)}`;
+        }
+
+        // Modal UX Actions
+        function openQuickView(id) {
+            const product = products.find(p => p.id === id);
+            document.getElementById('modal-title').innerText = product.name;
+            document.getElementById('modal-price').innerText = `$${product.price.toFixed(2)}`;
+            document.getElementById('modal-desc').innerText = product.desc;
+            
+            const addBtn = document.getElementById('modal-add-btn');
+            addBtn.onclick = () => {
+                addToCart(product.id);
+                closeQuickView(null);
+                toggleCart();
+            };
+
+            document.getElementById('quickview-modal').style.display = 'flex';
+        }
+
+        function closeQuickView(event) {
+            if(!event || event.target === document.getElementById('quickview-modal') || event.target.className === 'modal-close') {
+                document.getElementById('quickview-modal').style.display = 'none';
+            }
+        }
+
+        // Render products on immediate boot-up sequence
+        window.onload = () => {
+            renderProducts(products);
+        };
+    </script>
+</body>
+</html>
